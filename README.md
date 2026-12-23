@@ -1,0 +1,1 @@
+# minha-afiliada-ia
