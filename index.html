@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f36b35">
+<meta name="description" content="Painel pessoal para organizar links e divulgações de afiliada Shopee.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Minha Afiliada IA</title>
+<style>
+:root{--orange:#f36b35;--ink:#252525;--muted:#707070;--bg:#fff8f4;--line:#f0ded5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,#f36b35,#f58d57);color:white;padding:22px 18px 26px;border-radius:0 0 24px 24px}
+h1{font-size:23px;margin:0 0 5px}header p{margin:0;opacity:.94;font-size:14px}
+main{max-width:760px;margin:auto;padding:16px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:-8px}
+.card,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:0 3px 12px #6d31100a}
+.stat-label{font-size:12px;color:var(--muted)}.stat-value{font-size:23px;font-weight:750;margin-top:5px}
+nav{display:flex;gap:8px;margin:16px 0;overflow:auto}
+nav button{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--ink);border-radius:999px;padding:10px 14px;font-weight:650}
+nav button.active,.primary{background:var(--orange);color:white;border-color:var(--orange)}
+h2{font-size:18px;margin:0 0 13px}.hint{font-size:13px;color:var(--muted);line-height:1.45}
+label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}
+input,select,textarea{width:100%;border:1px solid #e5d7d0;border-radius:10px;padding:12px;font:inherit;background:#fff}
+textarea{min-height:150px;resize:vertical}
+button{cursor:pointer;font:inherit}.action{width:100%;border:0;border-radius:11px;padding:12px;font-weight:700;margin-top:12px}
+.secondary{background:#fff1e9;color:#a9431d;border:1px solid #f5d4c4}
+.product{border:1px solid var(--line);border-radius:13px;padding:13px;margin-top:10px;background:white}
+.product strong{display:block;margin-bottom:5px}.product small{color:var(--muted)}
+.product-actions{display:flex;gap:8px;flex-wrap:wrap}.product-actions button{border:1px solid var(--line);background:#fff7f2;border-radius:9px;padding:8px 10px;margin-top:10px;font-size:13px}
+.hidden{display:none}.notice{padding:12px;background:#fff2df;border:1px solid #f2d7a7;border-radius:12px;font-size:13px;line-height:1.45}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+</style>
+</head>
+<body>
+<header><h1>🛍️ Minha Afiliada IA</h1><p>Seu painel para organizar achadinhos, links e divulgações.</p></header>
+<main>
+<section class="stats">
+ <div class="card"><div class="stat-label">Produtos cadastrados</div><div class="stat-value" id="count">0</div></div>
+ <div class="card"><div class="stat-label">Comissão potencial*</div><div class="stat-value" id="total">R$ 0,00</div></div>
+</section>
+<nav>
+ <button class="active" data-tab="cadastro">Cadastrar produto</button>
+ <button data-tab="lista">Meus produtos</button>
+ <button data-tab="radar">Radar</button>
+</nav>
+<section id="cadastro" class="panel">
+ <h2>Adicionar achadinho</h2>
+ <form id="productForm">
+  <label for="name">Nome do produto</label><input id="name" required placeholder="Ex.: Organizador de maquiagem">
+  <label for="price">Preço do produto (R$)</label><input id="price" type="number" min="0" step="0.01" required placeholder="39,90">
+  <label for="rate">Comissão estimada (%)</label><input id="rate" type="number" min="0" step="0.1" value="10" required>
+  <label for="url">Seu link de afiliada Shopee</label><input id="url" type="url" placeholder="https://...">
+  <label for="channel">Onde pretende divulgar?</label>
+  <select id="channel"><option>Instagram</option><option>TikTok</option><option>WhatsApp</option><option>Facebook</option></select>
+  <button class="action primary" type="submit">Salvar produto</button>
+ </form>
+ <p class="hint">*Estimativa calculada com o preço e a taxa informados por você. A comissão real depende das regras e validações da Shopee.</p>
+</section>
+<section id="lista" class="panel hidden"><h2>Meus produtos</h2><div id="products"><p class="hint">Você ainda não cadastrou produtos.</p></div></section>
+<section id="radar" class="panel hidden">
+ <h2>Radar de oportunidades</h2>
+ <div class="notice"><b>Radar em preparação.</b><br>Esta primeira versão ainda não consulta automaticamente os rankings ou as vendas da Shopee. Para mostrar tendências reais e gerar links automaticamente, será necessário conectar uma fonte de dados autorizada e a integração disponível para afiliados.</div>
+ <p class="hint">Enquanto isso, você pode cadastrar produtos encontrados no aplicativo da Shopee e organizar suas divulgações aqui.</p>
+</section>
+<section class="panel" style="margin-top:14px">
+ <h2>Gerador de legenda</h2>
+ <label for="captionProduct">Produto</label><input id="captionProduct" placeholder="Nome do produto">
+ <label for="tone">Estilo</label><select id="tone"><option value="amiga">Indicação de amiga</option><option value="curiosa">Despertar curiosidade</option><option value="oferta">Oferta / achadinho</option></select>
+ <label for="captionLink">Link de afiliada</label><input id="captionLink" placeholder="Cole seu link">
+ <button id="generate" class="action primary">Gerar legenda</button>
+ <label for="caption">Legenda pronta para revisar</label><textarea id="caption" placeholder="Sua legenda aparecerá aqui..."></textarea>
+ <button id="copy" class="action secondary">Copiar legenda</button>
+ <p class="hint">Inclua a identificação de que o link é de afiliada e revise preço, disponibilidade e condições antes de publicar.</p>
+</section>
+<footer>Minha Afiliada IA • versão inicial • seus dados ficam armazenados neste dispositivo.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let products=JSON.parse(localStorage.getItem('mai_products')||'[]');
+const money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function persist(){localStorage.setItem('mai_products',JSON.stringify(products));render()}
+function render(){
+ $('count').textContent=products.length;
+ $('total').textContent=money(products.reduce((s,p)=>s+p.price*p.rate/100,0));
+ $('products').innerHTML=products.length?'': '<p class="hint">Você ainda não cadastrou produtos.</p>';
+ products.forEach((p,i)=>{
+  const el=document.createElement('div');el.className='product';
+  const title=document.createElement('strong');title.textContent=p.name;
+  const detail=document.createElement('small');detail.textContent=`Preço ${money(p.price)} • Comissão estimada ${money(p.price*p.rate/100)} • ${p.channel}`;
+  const actions=document.createElement('div');actions.className='product-actions';
+  const cap=document.createElement('button');cap.textContent='Criar legenda';cap.onclick=()=>{$('captionProduct').value=p.name;$('captionLink').value=p.url||'';document.querySelector('[data-tab="cadastro"]').classList.remove('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));$('cadastro').classList.add('hidden');$('lista').classList.add('hidden');$('radar').classList.add('hidden');};
+  const del=document.createElement('button');del.textContent='Excluir';del.onclick=()=>{products.splice(i,1);persist()};
+  if(p.url){const open=document.createElement('button');open.textContent='Abrir link';open.onclick=()=>window.open(p.url,'_blank','noopener');actions.append(open)}
+  actions.append(cap,del);el.append(title,detail,actions);$('products').append(el);
+ });
+}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));['cadastro','lista','radar'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab))}));
+$('productForm').addEventListener('submit',e=>{e.preventDefault();products.unshift({name:$('name').value.trim(),price:Number($('price').value),rate:Number($('rate').value),url:$('url').value.trim(),channel:$('channel').value});persist();e.target.reset();$('rate').value=10;document.querySelector('[data-tab="lista"]').click()});
+$('generate').onclick=()=>{
+ const name=$('captionProduct').value.trim(),url=$('captionLink').value.trim(),tone=$('tone').value;
+ if(!name){alert('Digite o nome do produto.');return}
+ const intro=tone==='curiosa'?'Olha o que encontrei e achei que você ia gostar! 👀':tone==='oferta'?'🚨 ACHADINHO PARA CONFERIR!':'Vim compartilhar uma dica com vocês! 💛';
+ const body=tone==='curiosa'?'Confira os detalhes, avaliações e veja se combina com o que você procura.':tone==='oferta'?'Veja o preço e as condições atuais diretamente na Shopee.':'Encontrei esse produto e pode ser uma opção interessante. Dá uma olhadinha!';
+ $('caption').value=`${intro}\n\n🛍️ ${name}\n${body}\n\n🔗 ${url||'[COLE SEU LINK DE AFILIADA]'}\n\n#AchadinhosShopee #ShopeeBrasil #DicasDeCompra\n\nEste é um link de afiliada e posso receber comissão por compras realizadas por ele.`;
+};
+$('copy').onclick=async()=>{if(!$('caption').value){alert('Gere ou escreva uma legenda primeiro.');return}try{await navigator.clipboard.writeText($('caption').value);alert('Legenda copiada!')}catch(e){$('caption').select();document.execCommand('copy');alert('Legenda copiada!')}};
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
+render();
+</script>
+</body></html>
